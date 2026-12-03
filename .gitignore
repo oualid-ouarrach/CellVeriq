@@ -1,0 +1,10 @@
+/build*/
+/artifacts/
+slprj/
+*_grt_rtw/
+*_ert_rtw/
+*_rtw/
+*.slxc
+*.asv
+__pycache__/
+/.venv/

@@ -1,0 +1,55 @@
+VERSION "CellVeriq Phase 1"
+
+NS_ :
+
+BS_:
+
+BU_: BMS Monitor
+
+BO_ 800 CellVoltages: 8 BMS
+ SG_ Cell1Voltage : 0|16@1+ (0.001,0) [0|65.535] "V" Monitor
+ SG_ Cell2Voltage : 16|16@1+ (0.001,0) [0|65.535] "V" Monitor
+ SG_ Cell3Voltage : 32|16@1+ (0.001,0) [0|65.535] "V" Monitor
+ SG_ Cell4Voltage : 48|16@1+ (0.001,0) [0|65.535] "V" Monitor
+
+BO_ 801 PackMeasurements: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.001,0) [0|65.535] "V" Monitor
+ SG_ PackCurrent : 16|16@1- (0.01,0) [-327.68|327.67] "A" Monitor
+ SG_ PackTemperature : 32|16@1- (0.1,0) [-3276.8|3276.7] "degC" Monitor
+ SG_ MeasurementsValid : 48|1@1+ (1,0) [0|1] "" Monitor
+ SG_ SampleCounter : 56|8@1+ (1,0) [0|255] "" Monitor
+
+BO_ 802 SocState: 4 BMS
+ SG_ Soc : 0|16@1+ (0.01,0) [0|100] "%" Monitor
+ SG_ OperatingState : 16|8@1+ (1,0) [0|2] "" Monitor
+ SG_ ChargeAllowed : 24|1@1+ (1,0) [0|1] "" Monitor
+ SG_ DischargeAllowed : 25|1@1+ (1,0) [0|1] "" Monitor
+
+BO_ 803 FaultStatus: 2 BMS
+ SG_ ActiveCellUV : 0|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActiveCellOV : 1|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActiveDischargeOC : 2|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActiveChargeOC : 3|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActiveOvertemperature : 4|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActiveInvalid : 5|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActivePlausibility : 6|1@1+ (1,0) [0|1] "" Monitor
+ SG_ ActiveStuck : 7|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingCellUV : 8|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingCellOV : 9|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingDischargeOC : 10|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingChargeOC : 11|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingOvertemperature : 12|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingInvalid : 13|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingPlausibility : 14|1@1+ (1,0) [0|1] "" Monitor
+ SG_ PendingStuck : 15|1@1+ (1,0) [0|1] "" Monitor
+
+CM_ SG_ 801 PackCurrent "Discharge is positive.";
+CM_ SG_ 801 MeasurementsValid "Measurement payload should only be used when this signal is set.";
+CM_ SG_ 801 SampleCounter "Increments once per published measurement snapshot, modulo 256.";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 800 100;
+BA_ "GenMsgCycleTime" BO_ 801 100;
+BA_ "GenMsgCycleTime" BO_ 802 100;
+BA_ "GenMsgCycleTime" BO_ 803 100;
+VAL_ 802 OperatingState 0 "NORMAL" 1 "WARNING" 2 "FAULT" ;

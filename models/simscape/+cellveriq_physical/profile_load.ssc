@@ -1,0 +1,37 @@
+component profile_load
+% Bidirectional Current Load
+% Positive command draws current from the pack positive terminal.
+
+nodes
+    p = foundation.electrical.electrical; % +
+    n = foundation.electrical.electrical; % -
+end
+
+inputs
+    command = {0, 'A'}; % Current command
+end
+
+outputs
+    terminal_voltage = {0, 'V'}; % Measured pack voltage
+end
+
+variables
+    current = {0, 'A'};
+end
+
+branches
+    current : p.i -> n.i;
+end
+
+equations
+    current == command;
+    terminal_voltage == p.v - n.v;
+end
+
+annotations
+    p : Side=left;
+    n : Side=right;
+    command : Side=top;
+    terminal_voltage : Side=bottom;
+end
+end
